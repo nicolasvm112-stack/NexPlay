@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXPLAY - Juegos online</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #071426;
+      --sidebar: #09182b;
+      --panel: #10243e;
+      --blue: #2583ff;
+      --light: #65b5ff;
+      --white: #f5f8ff;
+      --muted: #8296b2;
+      --green: #54ec79;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--white);
+      font-family: "Inter", sans-serif;
+      background:
+        radial-gradient(ellipse at 0% 50%, #123c7033, transparent 35%),
+        radial-gradient(ellipse at 100% 50%, #123c7033, transparent 35%),
+        var(--bg);
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #8bc6ff;
+      outline-offset: 3px;
+    }
+
+    /* MENÚ */
+
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 5;
+      width: 240px;
+      padding: 35px 22px;
+      background: var(--sidebar);
+      border-right: 1px solid #1b3555;
+    }
+
+    .logo {
+      margin-bottom: 60px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--blue);
+    }
+
+    .menu-title {
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .menu a {
+      display: block;
+      margin-bottom: 8px;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      text-decoration: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      transition: 0.25s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: var(--light);
+      background: #142e4e;
+      border-color: #2583ff55;
+      box-shadow: inset 3px 0 12px #2583ff33;
+    }
+
+    .online {
+      position: absolute;
+      bottom: 35px;
+      color: var(--green);
+      font-size: 12px;
+    }
+
+    /* CONTENIDO */
+
+    main {
+      margin-left: 240px;
+      padding: 35px 45px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 35px;
+    }
+
+    header h2 {
+      font-size: 22px;
+    }
+
+    header p {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .search {
+      width: 240px;
+      padding: 13px 18px;
+      color: var(--white);
+      background: var(--panel);
+      border: 1px solid #294363;
+      border-radius: 9px;
+      outline: none;
+    }
+
+    .search:focus {
+      border-color: var(--light);
+      box-shadow: 0 0 14px #2583ff55;
+    }
+
+    /* PORTADA */
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 360px;
+      padding: 50px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 80% 50%, #1c5590, transparent 35%),
+        linear-gradient(110deg, #10243e, #0b1c32);
+      border: 1px solid #2583ff66;
+      border-radius: 18px;
+      box-shadow: 0 0 25px #2583ff22;
+    }
+
+    .hero-label {
+      color: var(--light);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      margin: 22px 0;
+      font-size: clamp(35px, 5vw, 48px);
+      line-height: 1.1;
+    }
+
+    .hero h1 span {
+      color: var(--blue);
+    }
+
+    .hero p {
+      max-width: 380px;
+      color: #a0b2ca;
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    .main-button {
+      margin-top: 25px;
+      padding: 15px 25px;
+      color: white;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--blue);
+      border: 0;
+      border-radius: 8px;
+      box-shadow: 0 0 15px #2583ff55;
+      transition: 0.25s;
+    }
+
+    .main-button:hover {
+      background: var(--light);
+      transform: translateY(-2px);
+    }
+
+    .hero-circle {
+      display: grid;
+      width: 230px;
+      height: 230px;
+      margin-right: 35px;
+      font-size: 25px;
+      font-weight: 900;
+      text-align: center;
+      place-items: center;
+      border: 2px solid var(--blue);
+      border-radius: 50%;
+      box-shadow: 0 0 60px #2583ff55;
+    }
+
+    /* CATEGORÍAS Y JUEGOS */
+
+    section {
+      margin-top: 55px;
+      scroll-margin-top: 20px;
+    }
+
+    .section-label {
+      color: var(--light);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    .section-title {
+      margin: 8px 0 25px;
+      font-size: 24px;
+    }
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category {
+      padding: 22px;
+      color: var(--white);
+      text-align: left;
+      cursor: pointer;
+      background: var(--panel);
+      border: 1px solid #2583ff33;
+      border-radius: 12px;
+      transition: 0.25s;
+    }
+
+    .category:hover,
+    .category.active {
+      border-color: var(--light);
+      box-shadow: 0 0 18px #2583ff44;
+      transform: translateY(-5px);
+    }
+
+    .category span {
+      font-size: 25px;
+    }
+
+    .category h3 {
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .game-card {
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid #2583ff33;
+      border-radius: 12px;
+      transition: 0.25s;
+    }
+
+    .game-card:hover {
+      border-color: var(--light);
+      box-shadow: 0 0 20px #2583ff44;
+      transform: translateY(-6px);
+    }
+
+    .game-cover {
+      display: grid;
+      height: 145px;
+      font-size: 58px;
+      place-items: center;
+    }
+
+    .snake-cover {
+      background: linear-gradient(135deg, #0b391d, #39d35c);
+    }
+
+
+    .tetris-cover {
+      background: linear-gradient(135deg, #1b2a6b, #2583ff);
+    }
+
+    .worldcraft-cover {
+      background: linear-gradient(135deg, #3b2a14, #5aa63a);
+    }
+
+    .racing-cover {
+      background: linear-gradient(135deg, #103b72, #2583ff);
+    }
+
+    .space-cover {
+      background: linear-gradient(135deg, #281d69, #7858d9);
+    }
+
+    .football-cover {
+      background: linear-gradient(135deg, #115e50, #38c59b);
+    }
+
+    .game-info {
+      padding: 16px;
+    }
+
+    .game-info h3 {
+      font-size: 14px;
+    }
+
+    .game-info p {
+      margin: 7px 0 14px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .play-button {
+      width: 100%;
+      padding: 10px;
+      color: #071426;
+      font-size: 11px;
+      font-weight: 900;
+      cursor: pointer;
+      background: var(--green);
+      border: 0;
+      border-radius: 7px;
+    }
+
+    .soon-button {
+      color: var(--muted);
+      background: #19304b;
+    }
+
+    .no-results {
+      margin-top: 20px;
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+      border: 1px dashed #294363;
+      border-radius: 10px;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 70px;
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 11px;
+      border-top: 1px solid #2583ff55;
+    }
+
+    @media (max-width: 1000px) {
+      .sidebar {
+        width: 190px;
+      }
+
+      main {
+        margin-left: 190px;
+        padding: 25px;
+      }
+
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-circle {
+        display: none;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        padding: 24px 20px;
+      }
+
+      .logo {
+        margin-bottom: 25px;
+      }
+
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .menu a {
+        margin: 0;
+        padding: 12px;
+      }
+
+      .online {
+        display: none;
+      }
+
+      main {
+        margin-left: 0;
+        padding: 20px;
+      }
+
+      header,
+      .hero,
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 30px 20px;
+      }
+
+      .categories,
+      .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .snake-game {
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <aside class="sidebar">
+    <div class="logo">NEX<span>PLAY</span></div>
+
+    <p class="menu-title">MENÚ PRINCIPAL</p>
+
+    <nav class="menu">
+      <a class="active" href="#inicio">⌂ Inicio</a>
+      <a href="#categorias">✦ Categorías</a>
+      <a href="#juegos">🎮 Juegos</a>
+      <a href="snake.html">🐍 Snake</a>
+      <a href="tetris.html">🧩 Tetris</a>
+      <a href="worldcraft/index.html">🧱 WorldCraft</a>
+    </nav>
+
+    <div class="online">● Plataforma online</div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h2>Bienvenido a NEXPLAY</h2>
+        <p>Tu universo de juegos comienza aquí.</p>
+      </div>
+
+      <input
+        class="search"
+        id="search"
+        type="search"
+        placeholder="Buscar juegos..."
+      >
+    </header>
+
+    <section class="hero" id="inicio">
+      <div>
+        <span class="hero-label">✦ PREMIUM GAMING EXPERIENCE</span>
+
+        <h1>
+          DESCUBRE TU<br>
+          PRÓXIMA <span>AVENTURA.</span>
+        </h1>
+
+        <p>
+          Explora nuevos mundos, descubre juegos increíbles
+          y juega directamente desde NEXPLAY.
+        </p>
+
+        <button class="main-button" id="exploreButton">
+          EXPLORAR JUEGOS →
+        </button>
+      </div>
+
+      <div class="hero-circle">
+        NEXPLAY<br>
+        UNIVERSE
+      </div>
+    </section>
+
+    <section id="categorias">
+      <p class="section-label">ENCUENTRA TU ESTILO</p>
+      <h2 class="section-title">Categorías</h2>
+
+      <div class="categories">
+        <button class="category active" data-category="Todos">
+          <span>🎮</span>
+          <h3>Todos</h3>
+        </button>
+
+        <button class="category" data-category="Acción">
+          <span>⚔️</span>
+          <h3>Acción</h3>
+        </button>
+
+        <button class="category" data-category="Carreras">
+          <span>🏎️</span>
+          <h3>Carreras</h3>
+        </button>
+
+        <button class="category" data-category="Deportes">
+          <span>⚽</span>
+          <h3>Deportes</h3>
+        </button>
+      </div>
+    </section>
+
+    <section id="juegos">
+      <p class="section-label">JUEGA AHORA</p>
+      <h2 class="section-title">Juegos populares</h2>
+
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-category="Acción" data-name="snake serpiente manzanas">
+          <div class="game-cover snake-cover">🐍</div>
+
+          <div class="game-info">
+            <h3>Snake</h3>
+            <p>Acción · Clásico</p>
+            <button class="play-button" data-href="snake.html">JUGAR AHORA</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Acción" data-name="tetris bloques puzzle piezas">
+          <div class="game-cover tetris-cover">🧩</div>
+
+          <div class="game-info">
+            <h3>Tetris</h3>
+            <p>Acción · Puzzle</p>
+            <button class="play-button" data-href="tetris.html">JUGAR AHORA</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Acción" data-name="worldcraft minecraft bloques mundo construir 3d">
+          <div class="game-cover worldcraft-cover">🧱</div>
+
+          <div class="game-info">
+            <h3>WorldCraft</h3>
+            <p>Acción · Mundo abierto 3D</p>
+            <button class="play-button" data-href="worldcraft/index.html">JUGAR AHORA</button>
+          </div>
+        </article>
+
+<article class="game-card" data-category="Carreras" data-name="neon racing carreras arcade">
+          <div class="game-cover racing-cover">🏎️</div>
+
+          <div class="game-info">
+            <h3>Neon Racing</h3>
+            <p>Carreras · Arcade</p>
+            <button class="play-button soon-button">PRÓXIMAMENTE</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Acción" data-name="space warriors espacio accion">
+          <div class="game-cover space-cover">🌌</div>
+
+          <div class="game-info">
+            <h3>Space Warriors</h3>
+            <p>Acción · Espacio</p>
+            <button class="play-button soon-button">PRÓXIMAMENTE</button>
+          </div>
+        </article>
+
+        <article class="game-card" data-category="Deportes" data-name="football stars futbol deportes">
+          <div class="game-cover football-cover">⚽</div>
+
+          <div class="game-info">
+            <h3>Football Stars</h3>
+            <p>Deportes · Fútbol</p>
+            <button class="play-button soon-button">PRÓXIMAMENTE</button>
+          </div>
+        </article>
+      </div>
+
+      <p class="no-results" id="noResults" hidden>
+        No hemos encontrado juegos con esa búsqueda.
+      </p>
+    </section>
+
+
+    <footer>
+      <div class="logo">NEX<span>PLAY</span></div>
+      <p>Tu universo de juegos online.</p>
+      <p>© 2026 NEXPLAY</p>
+    </footer>
+  </main>
+
+  <script>
+    /* BUSCADOR Y CATEGORÍAS */
+
+    const search = document.getElementById("search");
+    const cards = [...document.querySelectorAll(".game-card")];
+    const categoryButtons = [...document.querySelectorAll(".category")];
+    const noResults = document.getElementById("noResults");
+
+    let selectedCategory = "Todos";
+
+    function filterGames() {
+      const text = search.value.toLowerCase().trim();
+      let visible = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category;
+
+        const matchesText = name.includes(text);
+        const matchesCategory =
+          selectedCategory === "Todos" ||
+          category === selectedCategory;
+
+        const show = matchesText && matchesCategory;
+
+        card.hidden = !show;
+
+        if (show) {
+          visible++;
+        }
+      });
+
+      noResults.hidden = visible !== 0;
+    }
+
+    search.addEventListener("input", filterGames);
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedCategory = button.dataset.category;
+
+        categoryButtons.forEach((item) => {
+          item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+        filterGames();
+
+        document.getElementById("juegos").scrollIntoView({
+          behavior: "smooth"
+        });
+      });
+    });
+
+    document.getElementById("exploreButton").addEventListener("click", () => {
+      document.getElementById("juegos").scrollIntoView({
+        behavior: "smooth"
+      });
+    });
+
+    document.querySelectorAll("[data-href]").forEach((button) => {
+      button.addEventListener("click", () => {
+        window.location.href = button.dataset.href;
+      });
+    });
+
+
+  </script>
+</body>
+</html>
